@@ -18,7 +18,7 @@ PROVIDER[haiku-5-5]=claude;     MODEL[haiku-5-5]=claude-haiku-5-5;    NAME[haiku
 PROVIDER[fable-5-2]=claude;     MODEL[fable-5-2]=claude-fable-5-2;    NAME[fable-5-2]="Claude Fable 5.2"
 PROVIDER[gpt-6.1-sol]=codex;    MODEL[gpt-6.1-sol]=gpt-6.1-sol;       NAME[gpt-6.1-sol]="GPT 6.1 Sol"
 PROVIDER[gpt-6-luna]=codex;     MODEL[gpt-6-luna]=gpt-6-luna;         NAME[gpt-6-luna]="GPT 6 Luna"
-PROVIDER[gpt-6-astra]=codex;    MODEL[gpt-6-astra]=gpt-6-astra;       NAME[gpt-6-astra]="GPT 6 Astra"
+PROVIDER[gpt-6.3-astra]=codex;  MODEL[gpt-6.3-astra]=gpt-6.3-astra;   NAME[gpt-6.3-astra]="GPT 6.3 Astra"
 
 # Alfred starts scripts with a minimal PATH, so add the usual install locations.
 export PATH="$HOME/.local/bin:$HOME/.claude/local:/opt/homebrew/bin:/usr/local/bin:$HOME/.npm-global/bin:$HOME/.bun/bin:/usr/bin:/bin:/usr/sbin:/sbin"

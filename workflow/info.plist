@@ -472,7 +472,7 @@
 				<key>acceptsurls</key>
 				<false/>
 				<key>name</key>
-				<string>PE: GPT 6 Astra</string>
+				<string>PE: GPT 6.3 Astra</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.trigger.universalaction</string>
@@ -491,7 +491,7 @@
 				<key>variables</key>
 				<dict>
 					<key>ENHANCER_MODE</key>
-					<string>gpt-6-astra</string>
+					<string>gpt-6.3-astra</string>
 				</dict>
 			</dict>
 			<key>type</key>
@@ -792,7 +792,7 @@ All settings are optional. A file in your templates folder replaces the bundled 
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.2.0</string>
+	<string>1.3.0</string>
 	<key>webaddress</key>
 	<string>https://spidleweb.net</string>
 </dict>

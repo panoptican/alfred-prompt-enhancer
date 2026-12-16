@@ -139,7 +139,7 @@ else: print(text,end='')
 
     def test_all_modes(self):
         names = self.action_names()
-        for mode in ('opus-5-5','sonnet-5-5','haiku-5-5','fable-5-2','gpt-6.1-sol','gpt-6-luna','gpt-6-astra'):
+        for mode in ('opus-5-5','sonnet-5-5','haiku-5-5','fable-5-2','gpt-6.1-sol','gpt-6-luna','gpt-6.3-astra'):
             with self.subTest(mode=mode):
                 self.events.unlink(missing_ok=True)
                 self.assertEqual(self.launch(ENHANCER_MODE=mode).returncode, 0)
@@ -147,6 +147,21 @@ else: print(text,end='')
                 self.assertEqual(self.clip.read_text(), 'rewritten prompt')
                 # Notifications name the model as the action the user picked did.
                 self.assertIn(f'words for {names[mode]} are on your clipboard', self.events.read_text())
+
+    def test_astra_uses_new_model_and_ignores_old_template_override(self):
+        custom = self.root/'templates'
+        custom.mkdir()
+        (custom/'gpt-6-astra.md').write_text('Old Astra override')
+        mode = 'gpt-6.3-astra'
+        self.assertEqual(self.action_names()[mode], 'GPT 6.3 Astra')
+        self.assertEqual(self.launch(ENHANCER_MODE=mode, templates_dir=str(custom)).returncode, 0)
+        self.finished()
+        job = next(self.cache.glob('job-*'))
+        args = (job/'argv').read_text().splitlines()
+        self.assertEqual(args[args.index('--model') + 1], mode)
+        request = (job/'request.md').read_text()
+        self.assertIn('GPT-6.3 Astra', request)
+        self.assertNotIn('Old Astra override', request)
 
     def claude_args(self):
         self.launch()
