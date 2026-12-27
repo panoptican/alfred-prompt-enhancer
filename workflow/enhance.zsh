@@ -263,7 +263,7 @@ if [[ $# == 2 && "${1:-}" == "--run" ]]; then
   timeout="${PE_TIMEOUT:-$default_timeout}"
   [[ "$timeout" == <1-> ]] || timeout=$default_timeout
   # One deadline covers every attempt, so the worker always ends soon after it.
-  deadline=$(( EPOCHSECONDS + timeout ))
+  deadline=$(( EPOCHREALTIME + timeout ))
   trap finish_job EXIT
   trap 'exit 1' HUP INT TERM
   cd "$job_dir"
@@ -296,7 +296,7 @@ if [[ $# == 2 && "${1:-}" == "--run" ]]; then
       # Retry only when the API is busy and the deadline leaves room. A timeout
       # is not a busy signal, and the deadline is already spent anyway.
       (( timed_out )) && break
-      if (( attempt < 2 && EPOCHSECONDS + delay < deadline )) && grep -Eqi "API Error: 529|overloaded|too many requests" "$output_file" "$stderr_file" 2>/dev/null; then
+      if (( attempt < 2 && EPOCHREALTIME + delay < deadline )) && grep -Eqi "API Error: 529|overloaded|too many requests" "$output_file" "$stderr_file" 2>/dev/null; then
         notify "Prompt enhancement" "Claude is busy. Retrying in ${delay}s…"
         sleep "$delay"; delay=$(( delay * 2 ))
       else
