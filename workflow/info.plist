@@ -226,7 +226,7 @@
 				<key>acceptsurls</key>
 				<false/>
 				<key>name</key>
-				<string>PE: Claude Opus 5.5</string>
+				<string>PE: Claude Opus 5.6</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.trigger.universalaction</string>
@@ -245,7 +245,7 @@
 				<key>variables</key>
 				<dict>
 					<key>ENHANCER_MODE</key>
-					<string>opus-5-5</string>
+					<string>opus-5-6</string>
 				</dict>
 			</dict>
 			<key>type</key>
@@ -267,7 +267,7 @@
 				<key>acceptsurls</key>
 				<false/>
 				<key>name</key>
-				<string>PE: Claude Sonnet 5.5</string>
+				<string>PE: Claude Sonnet 5.6</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.trigger.universalaction</string>
@@ -286,7 +286,7 @@
 				<key>variables</key>
 				<dict>
 					<key>ENHANCER_MODE</key>
-					<string>sonnet-5-5</string>
+					<string>sonnet-5-6</string>
 				</dict>
 			</dict>
 			<key>type</key>
@@ -390,7 +390,7 @@
 				<key>acceptsurls</key>
 				<false/>
 				<key>name</key>
-				<string>PE: GPT 6.1 Sol</string>
+				<string>PE: GPT 6.2 Sol</string>
 			</dict>
 			<key>type</key>
 			<string>alfred.workflow.trigger.universalaction</string>
@@ -409,7 +409,7 @@
 				<key>variables</key>
 				<dict>
 					<key>ENHANCER_MODE</key>
-					<string>gpt-6.1-sol</string>
+					<string>gpt-6.2-sol</string>
 				</dict>
 			</dict>
 			<key>type</key>
@@ -570,7 +570,7 @@ Select text in any app, open Universal Actions, and choose the "PE:" action for 
 
 The Claude actions need Claude Code and the GPT actions need the Codex CLI. Each must be installed and signed in, with access to the models you use. Rewrites use the account the CLI is signed in to, so they count toward your Claude or ChatGPT plan's usage limits, or are billed to your API key.
 
-All settings are optional. A file in your templates folder replaces the bundled template with the same name, such as sonnet-5-5.md.</string>
+All settings are optional. A file in your templates folder replaces the bundled template with the same name, such as sonnet-5-6.md.</string>
 	<key>uidata</key>
 	<dict>
 		<key>03A8CDA3-AA06-510B-89C7-46DB611B2BC4</key>
@@ -780,7 +780,7 @@ All settings are optional. A file in your templates folder replaces the bundled 
 				<false/>
 			</dict>
 			<key>description</key>
-			<string>Optional. A folder of your own templates. A file named like a bundled template, such as opus-5-5.md, replaces it.</string>
+			<string>Optional. A folder of your own templates. A file named like a bundled template, such as opus-5-6.md, replaces it.</string>
 			<key>label</key>
 			<string>Templates folder</string>
 			<key>type</key>
@@ -792,7 +792,7 @@ All settings are optional. A file in your templates folder replaces the bundled 
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>1.3.0</string>
+	<string>1.4.0</string>
 	<key>webaddress</key>
 	<string>https://spidleweb.net</string>
 </dict>

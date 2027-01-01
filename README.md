@@ -4,7 +4,7 @@ Prompt Enhancer turns rough text into a clear prompt for the model you're about 
 
 I built it because I dictate most of my prompts, and dictation comes out as a ramble full of false starts and self-corrections. The workflow keeps what I meant and drops the rest. It holds on to the request itself, so a question stays a question and a review doesn't turn into a fix. When a fact that would change the result is missing, such as which project or where the output should go, it leaves a short bracketed question in the prompt, like `[which prototype?]`, so I can fill it in before I paste.
 
-Each action uses a template written for that model. The workflow includes Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2, and GPT 6.1 Sol, GPT 6 Luna and GPT 6.3 Astra.
+Each action uses a template written for that model. The workflow includes Claude Opus 5.6, Sonnet 5.6, Haiku 5.5 and Fable 5.2, and GPT 6.2 Sol, GPT 6 Luna and GPT 6.3 Astra.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ The workflow doesn't call any model API itself. Each rewrite runs through that C
 
 1. Select text in any app.
 2. Press your Universal Actions hotkey, which you can set in Alfred Preferences under Features → Universal Actions.
-3. Choose the action for the model you'll paste into, such as "PE: Claude Sonnet 5.5".
+3. Choose the action for the model you'll paste into, such as "PE: Claude Sonnet 5.6".
 4. Paste when the "Prompt enhanced" notification appears.
 
 The rewrite runs in the background, so you can keep working while it finishes. Most take somewhere between a few seconds and half a minute. If you start another request, only the latest accepted request can update your clipboard, even if it fails. Older results are saved in the cache and reported as superseded.
@@ -40,7 +40,7 @@ All settings are optional. To change them later, open Alfred Preferences, select
 
 ## Templates
 
-Each action has a bundled template in the workflow's `templates` folder: `opus-5-5.md`, `sonnet-5-5.md`, `haiku-5-5.md`, `fable-5-2.md`, `gpt-6.1-sol.md`, `gpt-6-luna.md` and `gpt-6.3-astra.md`.
+Each action has a bundled template in the workflow's `templates` folder: `opus-5-6.md`, `sonnet-5-6.md`, `haiku-5-5.md`, `fable-5-2.md`, `gpt-6.2-sol.md`, `gpt-6-luna.md` and `gpt-6.3-astra.md`.
 
 To change a template, copy it into your templates folder and edit the copy without renaming it. The workflow uses your copy instead of the bundled one, and updating the workflow leaves your copy alone.
 

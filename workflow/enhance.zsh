@@ -12,11 +12,11 @@ set -euo pipefail
 # template is templates/<mode>.md. To move a mode to a newer model, change its
 # ID here.
 typeset -A PROVIDER MODEL NAME
-PROVIDER[opus-5-5]=claude;      MODEL[opus-5-5]=claude-opus-5-5;      NAME[opus-5-5]="Claude Opus 5.5"
-PROVIDER[sonnet-5-5]=claude;    MODEL[sonnet-5-5]=claude-sonnet-5-5;  NAME[sonnet-5-5]="Claude Sonnet 5.5"
+PROVIDER[opus-5-6]=claude;      MODEL[opus-5-6]=claude-opus-5-6;      NAME[opus-5-6]="Claude Opus 5.6"
+PROVIDER[sonnet-5-6]=claude;    MODEL[sonnet-5-6]=claude-sonnet-5-6;  NAME[sonnet-5-6]="Claude Sonnet 5.6"
 PROVIDER[haiku-5-5]=claude;     MODEL[haiku-5-5]=claude-haiku-5-5;    NAME[haiku-5-5]="Claude Haiku 5.5"
 PROVIDER[fable-5-2]=claude;     MODEL[fable-5-2]=claude-fable-5-2;    NAME[fable-5-2]="Claude Fable 5.2"
-PROVIDER[gpt-6.1-sol]=codex;    MODEL[gpt-6.1-sol]=gpt-6.1-sol;       NAME[gpt-6.1-sol]="GPT 6.1 Sol"
+PROVIDER[gpt-6.2-sol]=codex;    MODEL[gpt-6.2-sol]=gpt-6.2-sol;       NAME[gpt-6.2-sol]="GPT 6.2 Sol"
 PROVIDER[gpt-6-luna]=codex;     MODEL[gpt-6-luna]=gpt-6-luna;         NAME[gpt-6-luna]="GPT 6 Luna"
 PROVIDER[gpt-6.3-astra]=codex;  MODEL[gpt-6.3-astra]=gpt-6.3-astra;   NAME[gpt-6.3-astra]="GPT 6.3 Astra"
 

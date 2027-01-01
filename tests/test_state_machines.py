@@ -84,7 +84,7 @@ else: print(text,end='')
         source = source.replace('script_path=', f'export PATH="{self.bin}:$PATH"\n\nscript_path=', 1)
         script.write_text(source)
         self.env = dict(os.environ, CLAUDE_BIN=str(self.cli), CODEX_BIN=str(self.cli),
-                        ENHANCER_MODE='sonnet-5-5', alfred_workflow_cache=str(self.cache),
+                        ENHANCER_MODE='sonnet-5-6', alfred_workflow_cache=str(self.cache),
                         CLIP=str(self.clip), EVENTS=str(self.events), DELAYS=str(self.root/'delays'))
 
     def cleanup_fixture(self):
@@ -139,7 +139,7 @@ else: print(text,end='')
 
     def test_all_modes(self):
         names = self.action_names()
-        for mode in ('opus-5-5','sonnet-5-5','haiku-5-5','fable-5-2','gpt-6.1-sol','gpt-6-luna','gpt-6.3-astra'):
+        for mode in ('opus-5-6','sonnet-5-6','haiku-5-5','fable-5-2','gpt-6.2-sol','gpt-6-luna','gpt-6.3-astra'):
             with self.subTest(mode=mode):
                 self.events.unlink(missing_ok=True)
                 self.assertEqual(self.launch(ENHANCER_MODE=mode).returncode, 0)
@@ -148,20 +148,32 @@ else: print(text,end='')
                 # Notifications name the model as the action the user picked did.
                 self.assertIn(f'words for {names[mode]} are on your clipboard', self.events.read_text())
 
-    def test_astra_uses_new_model_and_ignores_old_template_override(self):
+    def test_upgraded_modes_use_new_model_and_ignore_old_template_override(self):
         custom = self.root/'templates'
         custom.mkdir()
-        (custom/'gpt-6-astra.md').write_text('Old Astra override')
-        mode = 'gpt-6.3-astra'
-        self.assertEqual(self.action_names()[mode], 'GPT 6.3 Astra')
-        self.assertEqual(self.launch(ENHANCER_MODE=mode, templates_dir=str(custom)).returncode, 0)
-        self.finished()
-        job = next(self.cache.glob('job-*'))
-        args = (job/'argv').read_text().splitlines()
-        self.assertEqual(args[args.index('--model') + 1], mode)
-        request = (job/'request.md').read_text()
-        self.assertIn('GPT-6.3 Astra', request)
-        self.assertNotIn('Old Astra override', request)
+        # Old mode, new mode, its model ID, the action's name, the template's name for it.
+        upgrades = (
+            ('opus-5-5', 'opus-5-6', 'claude-opus-5-6', 'Claude Opus 5.6', 'Claude Opus 5.6'),
+            ('sonnet-5-5', 'sonnet-5-6', 'claude-sonnet-5-6', 'Claude Sonnet 5.6', 'Claude Sonnet 5.6'),
+            ('gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-sol', 'GPT 6.2 Sol', 'GPT-6.2 Sol'),
+            ('gpt-6-astra', 'gpt-6.3-astra', 'gpt-6.3-astra', 'GPT 6.3 Astra', 'GPT-6.3 Astra'),
+        )
+        names = self.action_names()
+        for old, mode, model, action, heading in upgrades:
+            with self.subTest(mode=mode):
+                self.assertNotIn(old, names)
+                self.assertEqual(names[mode], action)
+                (custom/f'{old}.md').write_text('Old override')
+                self.events.unlink(missing_ok=True)
+                before = set(self.cache.glob('job-*'))
+                self.assertEqual(self.launch(ENHANCER_MODE=mode, templates_dir=str(custom)).returncode, 0)
+                self.finished()
+                job, = set(self.cache.glob('job-*')) - before
+                args = (job/'argv').read_text().splitlines()
+                self.assertEqual(args[args.index('--model') + 1], model)
+                request = (job/'request.md').read_text()
+                self.assertIn(heading, request)
+                self.assertNotIn('Old override', request)
 
     def claude_args(self):
         self.launch()
@@ -225,8 +237,8 @@ else: print(text,end='')
         self.assertFalse(self.clip.exists())
 
     def test_failure_shows_the_cli_reason(self):
-        for mode, name, reason in (('sonnet-5-5', 'Claude Sonnet 5.5', "There's an issue with the selected model."),
-                                   ('gpt-6.1-sol', 'GPT 6.1 Sol', 'The model is not supported.')):
+        for mode, name, reason in (('sonnet-5-6', 'Claude Sonnet 5.6', "There's an issue with the selected model."),
+                                   ('gpt-6.2-sol', 'GPT 6.2 Sol', 'The model is not supported.')):
             with self.subTest(mode=mode):
                 self.events.unlink(missing_ok=True)
                 self.launch(ENHANCER_MODE=mode, BEHAVIOR='unavailable')
@@ -292,7 +304,7 @@ else: print(text,end='')
         self.wait(lambda: all(gone(pid) for pid in pids))
 
     def test_hung_cli_is_killed(self):
-        for mode, name in (('sonnet-5-5', 'Claude Sonnet 5.5'), ('gpt-6.1-sol', 'GPT 6.1 Sol')):
+        for mode, name in (('sonnet-5-6', 'Claude Sonnet 5.6'), ('gpt-6.2-sol', 'GPT 6.2 Sol')):
             with self.subTest(mode=mode):
                 self.events.unlink(missing_ok=True)
                 self.launch(ENHANCER_MODE=mode, BEHAVIOR='hang', ENHANCER_TIMEOUT='1')
@@ -310,7 +322,7 @@ else: print(text,end='')
     def test_cli_ignoring_term_is_killed(self):
         self.launch(BEHAVIOR='hang', IGNORE_TERM='1', ENHANCER_TIMEOUT='1')
         self.finished()
-        self.assertIn("Claude Sonnet 5.5 didn't respond", self.events.read_text())
+        self.assertIn("Claude Sonnet 5.6 didn't respond", self.events.read_text())
         job = next(self.cache.glob('job-*'))
         self.assert_dead([int(pid) for pid in (job/'hung.pids').read_text().split()])
 
@@ -367,7 +379,7 @@ else: print(text,end='')
         self.assertEqual(states.count('superseded'),5)
 
     def test_empty_output_for_both_providers(self):
-        for mode in ('sonnet-5-5','gpt-6.1-sol'):
+        for mode in ('sonnet-5-6','gpt-6.2-sol'):
             self.events.unlink(missing_ok=True)
             self.launch(ENHANCER_MODE=mode, BEHAVIOR='empty')
             self.finished()
@@ -382,7 +394,7 @@ else: print(text,end='')
     def test_custom_template_and_settings_are_snapshotted(self):
         custom = self.root/'custom'
         custom.mkdir()
-        (custom/'sonnet-5-5.md').write_text('Custom instruction\n{{ABOUT_USER}}\n{{MISHEARD_NAMES}}\n')
+        (custom/'sonnet-5-6.md').write_text('Custom instruction\n{{ABOUT_USER}}\n{{MISHEARD_NAMES}}\n')
         self.launch('literal $text', templates_dir=str(custom), about_you=' designer. ',
                     misheard_names=' Figma. ', effort='invalid')
         self.finished()
@@ -405,7 +417,7 @@ else: print(text,end='')
         cli = folder/'model'
         cli.write_text('#!/usr/bin/env fakenode\n' + self.cli.read_text().split('\n', 1)[1])
         cli.chmod(0o755)
-        for mode in ('sonnet-5-5', 'gpt-6.1-sol'):
+        for mode in ('sonnet-5-6', 'gpt-6.2-sol'):
             with self.subTest(mode=mode):
                 self.events.unlink(missing_ok=True)
                 self.clip.unlink(missing_ok=True)
@@ -427,7 +439,7 @@ else: print(text,end='')
         path = self.wf/'info.plist'
         data = plistlib.loads(path.read_bytes())
         data['objects'] = [o for o in data['objects'] if
-            o['config'].get('variables',{}).get('ENHANCER_MODE') != 'sonnet-5-5']
+            o['config'].get('variables',{}).get('ENHANCER_MODE') != 'sonnet-5-6']
         path.write_bytes(plistlib.dumps(data))
         self.assertNotEqual(self.build().returncode,0)
 
@@ -437,11 +449,11 @@ else: print(text,end='')
 
     def test_build_rejects_reworded_gap_rule(self):
         self.assertEqual(self.build().returncode, 0)
-        path = self.wf/'templates'/'opus-5-5.md'
+        path = self.wf/'templates'/'opus-5-6.md'
         path.write_text(path.read_text().replace('Use at most three.', 'Use at most five.'))
         result = self.build()
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('templates/opus-5-5.md', result.stderr)
+        self.assertIn('templates/opus-5-6.md', result.stderr)
 
 
 if __name__ == '__main__': unittest.main()

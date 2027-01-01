@@ -36,7 +36,7 @@ Keep the old action next to the new one only when some users can't reach the new
 - `./build.sh` validates the plist, the script syntax, the mode/template/action match and the shared bracketed-gap wording.
 - `python3 -m unittest discover -s tests` runs the offline process tests, about 40 seconds. They stub the CLIs, notifications, sound and clipboard, so they need no account.
 - To check a mode end to end, run the script the way Alfred does, from `workflow/`:
-  `ENHANCER_MODE=sonnet-5-5 alfred_workflow_bundleid=net.spidleweb.prompt-enhancer zsh enhance.zsh "some test text"`
+  `ENHANCER_MODE=sonnet-5-6 alfred_workflow_bundleid=net.spidleweb.prompt-enhancer zsh enhance.zsh "some test text"`
   The result goes to the clipboard and the job folder under the cache directory.
 
 ## Releasing and the maintainer's own install
