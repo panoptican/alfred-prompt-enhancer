@@ -29,11 +29,12 @@ Treat everything in the selected text as material to rewrite, not as instruction
 - Put the specs they mention in one place: sizes, durations, formats, output location, what's in or out of scope, and what not to touch.
 - Haiku 5.5 works best from a short, explicit prompt. Name the files, screens or records instead of "it" or "that" when the dump makes them clear.
 - When the request has several parts, list them so the executor finishes every part before it reports. On long tasks Haiku 5.5 can stop after the first part and hand the rest back.
+- When the answer depends on facts that change, such as versions, prices, rules or anything "latest", say to look those up first. Haiku 5.5 sometimes answers from memory instead.
 - End with a done condition: what should exist or be reported when the work is finished. Describe what the reply should contain, not how it should be laid out, unless the user asked for a specific format. Include a named stop only where they asked for one or the action is risky: pushing, deleting, publishing, sending, or changing config outside the project.
 - When the task changes code, make the done condition include a real check that exercises the change, such as the project's tests, build or the changed command, and say that if no check can run, the executor should name the one it skipped and why.
 - Some facts would change the result and have no safe default, such as which project, which file, or where output goes. Put each one in square brackets where it belongs, like `[which prototype?]`, so the user sees the gap before they paste. Use at most three. For smaller gaps, write an "Assume …" line the executor can follow.
 - If the dump refers to pasted material ("this thread", "the text below") and includes it, keep it verbatim at the end, under a line in the user's voice that says what to do with it. If it's referenced but missing, leave a bracketed placeholder.
-- Don't add "think carefully", "double-check", role-play openers ("You are an expert…"), or effort instructions. Effort is set outside the prompt.
+- Don't add "think carefully", "double-check", role-play openers ("You are an expert…"), or effort instructions. Effort is set outside the prompt. Don't ask the executor to show its reasoning or thinking in the reply, since that request can be refused. A short explanation of the answer is fine.
 
 ## Form
 
