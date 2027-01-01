@@ -47,6 +47,7 @@ if sys.argv[1] == 'auth':
 if sys.argv[1] == 'login': sys.exit(0)
 pathlib.Path('argv').write_text('\\n'.join(sys.argv[1:]))
 pathlib.Path('auto-memory-off').write_text(os.environ.get('CLAUDE_CODE_DISABLE_AUTO_MEMORY', ''))
+pathlib.Path('claude-md-off').write_text(os.environ.get('CLAUDE_CODE_DISABLE_CLAUDE_MDS', ''))
 sys.stdin.read()
 count=pathlib.Path('attempts')
 n=int(count.read_text())+1 if count.exists() else 1
@@ -188,6 +189,12 @@ else: print(text,end='')
         self.launch()
         self.finished()
         self.assertEqual(next(self.cache.glob('job-*/auto-memory-off')).read_text(), '1')
+
+    def test_claude_ignores_the_users_claude_md(self):
+        self.env.pop('CLAUDE_CODE_DISABLE_CLAUDE_MDS', None)
+        self.launch()
+        self.finished()
+        self.assertEqual(next(self.cache.glob('job-*/claude-md-off')).read_text(), '1')
 
     def test_codex_runs_without_hooks_memories_plugins_or_apps(self):
         self.launch(ENHANCER_MODE='gpt-6-luna')
